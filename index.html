@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>John Wilfred Jornadal | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        height: 100%;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Outfit", system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        background-color: #0f1014;
+        color: #f5f5f7;
+        line-height: 1.6;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      .page {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+      }
+
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        backdrop-filter: blur(18px);
+        background: linear-gradient(
+          to bottom,
+          rgba(15, 16, 20, 0.96),
+          rgba(15, 16, 20, 0.9),
+          transparent
+        );
+        border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      }
+
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.1rem 0.25rem;
+      }
+
+      .brand {
+        font-size: 1rem;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #9ca3af;
+      }
+
+      .brand span {
+        color: #e5e7eb;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 1.75rem;
+        font-size: 0.9rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #9ca3af;
+      }
+
+      .nav-links a {
+        position: relative;
+        padding-bottom: 0.25rem;
+        transition: color 0.18s ease;
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 0;
+        height: 1px;
+        background: linear-gradient(90deg, #38bdf8, #a855f7);
+        transition: width 0.18s ease;
+      }
+
+      .nav-links a:hover {
+        color: #e5e7eb;
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      .hero {
+        padding: 5.5rem 0 4rem;
+      }
+
+      .hero-grid {
+        display: grid;
+        gap: 3rem;
+        align-items: center;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2.4fr);
+      }
+
+      .hero-kicker {
+        font-size: 0.8rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: #9ca3af;
+        margin-bottom: 0.9rem;
+      }
+
+      .hero-title {
+        font-size: clamp(2.7rem, 4vw, 3.4rem);
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        margin-bottom: 0.85rem;
+      }
+
+      .hero-title span {
+        background: linear-gradient(120deg, #38bdf8, #a855f7);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .hero-subtitle {
+        font-size: 1rem;
+        color: #9ca3af;
+        max-width: 32rem;
+        margin-bottom: 1.8rem;
+      }
+
+      .hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        margin-bottom: 2.3rem;
+      }
+
+      .hero-tag {
+        font-size: 0.8rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: #9ca3af;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.9rem;
+      }
+
+      .btn {
+        border-radius: 999px;
+        padding: 0.7rem 1.6rem;
+        font-size: 0.9rem;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        border: 1px solid transparent;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: background-color 0.18s ease, border-color 0.18s ease,
+          color 0.18s ease, transform 0.12s ease;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #38bdf8, #a855f7);
+        color: #0b0c10;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-1px);
+      }
+
+      .btn-ghost {
+        background: transparent;
+        color: #e5e7eb;
+        border-color: rgba(148, 163, 184, 0.6);
+      }
+
+      .btn-ghost:hover {
+        border-color: rgba(248, 250, 252, 0.8);
+        background: rgba(15, 23, 42, 0.7);
+      }
+
+      .hero-photo-wrap {
+        justify-self: center;
+        max-width: 260px;
+        width: 100%;
+      }
+
+      .hero-photo-inner {
+        position: relative;
+        border-radius: 24px;
+        padding: 0.85rem;
+        background: radial-gradient(
+            circle at top left,
+            rgba(56, 189, 248, 0.26),
+            transparent 55%
+          ),
+          radial-gradient(
+            circle at bottom right,
+            rgba(168, 85, 247, 0.26),
+            transparent 55%
+          ),
+          #020617;
+        box-shadow: 0 18px 45px rgba(15, 23, 42, 0.8);
+      }
+
+      .hero-frame {
+        border-radius: 18px;
+        overflow: hidden;
+        border: 1px solid rgba(148, 163, 184, 0.4);
+        background: radial-gradient(
+          circle at top,
+          rgba(15, 23, 42, 0.9),
+          #020617
+        );
+        aspect-ratio: 4 / 5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .hero-placeholder {
+        width: 80%;
+        height: 80%;
+        border-radius: 999px;
+        border: 1px dashed rgba(148, 163, 184, 0.7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: #9ca3af;
+        background: radial-gradient(
+            circle at 0 0,
+            rgba(56, 189, 248, 0.1),
+            transparent 60%
+          ),
+          radial-gradient(
+            circle at 100% 100%,
+            rgba(168, 85, 247, 0.1),
+            transparent 60%
+          );
+      }
+
+      .hero-photo-tag {
+        position: absolute;
+        bottom: 1.8rem;
+        left: 2.1rem;
+        padding: 0.35rem 0.75rem;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.94);
+        border: 1px solid rgba(148, 163, 184, 0.65);
+        font-size: 0.75rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #e5e7eb;
+      }
+
+      .hero-photo-tag span {
+        color: #38bdf8;
+      }
+
+      main {
+        flex: 1;
+      }
+
+      section {
+        padding: 4.5rem 0 3.5rem;
+      }
+
+      .section-header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 2.4rem;
+      }
+
+      .section-title-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+      }
+
+      .section-kicker {
+        font-size: 0.8rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: #9ca3af;
+      }
+
+      .section-title {
+        font-size: 1.5rem;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+      }
+
+      .section-subtitle {
+        font-size: 0.95rem;
+        color: #9ca3af;
+        max-width: 26rem;
+      }
+
+      .about-grid {
+        display: grid;
+        gap: 2.7rem;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2.2fr);
+      }
+
+      .about-text {
+        font-size: 0.98rem;
+        color: #d1d5db;
+        display: flex;
+        flex-direction: column;
+        gap: 1.1rem;
+      }
+
+      .about-meta {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.3rem;
+        font-size: 0.9rem;
+        color: #9ca3af;
+      }
+
+      .about-meta-block {
+        padding: 0.85rem 1rem;
+        border-radius: 14px;
+        border: 1px solid rgba(31, 41, 55, 0.9);
+        background: radial-gradient(
+            circle at top left,
+            rgba(56, 189, 248, 0.12),
+            transparent 55%
+          ),
+          #020617;
+      }
+
+      .about-meta-label {
+        font-size: 0.75rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #6b7280;
+        margin-bottom: 0.2rem;
+      }
+
+      .about-meta-value {
+        font-size: 0.95rem;
+        color: #e5e7eb;
+      }
+
+      .pill-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin-top: 0.25rem;
+      }
+
+      .pill {
+        border-radius: 999px;
+        padding: 0.25rem 0.75rem;
+        font-size: 0.78rem;
+        background-color: rgba(15, 23, 42, 0.9);
+        border: 1px solid rgba(55, 65, 81, 0.9);
+        color: #d1d5db;
+      }
+
+      .pill-highlight {
+        border-color: rgba(56, 189, 248, 0.9);
+        background: radial-gradient(
+          circle at top left,
+          rgba(56, 189, 248, 0.16),
+          transparent 60%
+        );
+        color: #e0f2fe;
+      }
+
+      .pill-soft {
+        border-style: dashed;
+        color: #9ca3af;
+      }
+
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.8rem;
+      }
+
+      .project-card {
+        border-radius: 18px;
+        border: 1px solid rgba(31, 41, 55, 0.9);
+        background: radial-gradient(
+            circle at top left,
+            rgba(56, 189, 248, 0.12),
+            transparent 60%
+          ),
+          radial-gradient(
+            circle at bottom right,
+            rgba(168, 85, 247, 0.12),
+            transparent 60%
+          ),
+          #020617;
+        padding: 1.4rem 1.3rem 1.3rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.9rem;
+        transition: transform 0.14s ease, box-shadow 0.14s ease,
+          border-color 0.14s ease;
+      }
+
+      .project-card:hover {
+        transform: translateY(-2px);
+        border-color: rgba(148, 163, 184, 0.8);
+        box-shadow: 0 18px 45px rgba(15, 23, 42, 0.9);
+      }
+
+      .card-media {
+        border-radius: 12px;
+        border: 1px dashed rgba(148, 163, 184, 0.7);
+        background: radial-gradient(
+            circle at 0 0,
+            rgba(56, 189, 248, 0.12),
+            transparent 60%
+          ),
+          radial-gradient(
+            circle at 100% 100%,
+            rgba(168, 85, 247, 0.12),
+            transparent 60%
+          ),
+          rgba(15, 23, 42, 0.95);
+        padding: 0.3rem;
+        margin-bottom: 0.9rem;
+        overflow: hidden;
+        aspect-ratio: 4 / 3;
+      }
+
+      .card-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 9px;
+        display: block;
+      }
+
+      .project-label-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0.1rem;
+      }
+
+      .project-name {
+        font-size: 1rem;
+        font-weight: 500;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+
+      .project-meta {
+        font-size: 0.75rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #9ca3af;
+      }
+
+      .project-description {
+        font-size: 0.92rem;
+        color: #d1d5db;
+      }
+
+      .project-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin-top: 0.4rem;
+      }
+
+      .project-link {
+        margin-top: 0.7rem;
+        font-size: 0.85rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #bfdbfe;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+
+      .cert-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+      }
+
+      .cert-card {
+        border-radius: 16px;
+        border: 1px solid rgba(31, 41, 55, 0.9);
+        background: radial-gradient(
+            circle at top left,
+            rgba(56, 189, 248, 0.14),
+            transparent 60%
+          ),
+          #020617;
+        padding: 1.1rem 1.2rem 1.2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .cert-name {
+        font-size: 0.98rem;
+        font-weight: 500;
+      }
+
+      .cert-meta {
+        font-size: 0.82rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #9ca3af;
+      }
+
+      .cert-detail {
+        font-size: 0.9rem;
+        color: #d1d5db;
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        gap: 2.4rem;
+        align-items: flex-start;
+      }
+
+      .contact-text {
+        font-size: 0.96rem;
+        color: #d1d5db;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .contact-meta {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.2rem;
+        margin-top: 0.8rem;
+      }
+
+      .contact-chip {
+        border-radius: 999px;
+        padding: 0.45rem 0.95rem;
+        font-size: 0.83rem;
+        background: rgba(15, 23, 42, 0.9);
+        border: 1px solid rgba(55, 65, 81, 0.9);
+        display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.6rem;
+      }
+
+      .contact-chip span {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+          "Liberation Mono", "Courier New", monospace;
+        font-size: 0.8rem;
+        color: #e5e7eb;
+      }
+
+      .contact-form {
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+
+      .field-label {
+        font-size: 0.8rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #9ca3af;
+      }
+
+      .field-input,
+      .field-textarea {
+        border-radius: 12px;
+        border: 1px solid rgba(31, 41, 55, 0.9);
+        background-color: rgba(15, 23, 42, 0.9);
+        padding: 0.65rem 0.7rem;
+        color: #e5e7eb;
+        font-family: inherit;
+        font-size: 0.9rem;
+        outline: none;
+        transition: border-color 0.16s ease, box-shadow 0.16s ease,
+          background-color 0.16s ease;
+      }
+
+      .field-textarea {
+        min-height: 130px;
+        resize: vertical;
+      }
+
+      .field-input:focus,
+      .field-textarea:focus {
+        border-color: rgba(56, 189, 248, 0.9);
+        box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35);
+        background-color: #020617;
+      }
+
+      .field-input::placeholder,
+      .field-textarea::placeholder {
+        color: #6b7280;
+      }
+
+      .contact-note {
+        font-size: 0.8rem;
+        color: #6b7280;
+        margin-top: 0.35rem;
+      }
+
+      .footer {
+        border-top: 1px solid rgba(31, 41, 55, 0.9);
+        padding: 1.6rem 0 2.3rem;
+        margin-top: 1rem;
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 0.8rem;
+        color: #6b7280;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.9rem;
+      }
+
+      .footer-links a {
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      @media (max-width: 900px) {
+        .hero-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .hero-photo-wrap {
+          order: -1;
+          max-width: 220px;
+        }
+
+        .about-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .projects-grid,
+        .cert-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .contact-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .section-header {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .nav-inner {
+          padding-inline: 0;
+        }
+
+        .nav-links {
+          display: none;
+        }
+
+        .hero {
+          padding-top: 3.9rem;
+        }
+
+        .container {
+          padding-inline: 1.1rem;
+        }
+
+        .section-header {
+          margin-bottom: 2rem;
+        }
+
+        .about-meta {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .contact-meta {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="nav">
+        <div class="container nav-inner">
+          <div class="brand"><span>John Wilfred</span> Jornadal</div>
+          <nav class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#certificate">Certificate</a>
+            <a href="#contact">Contact</a>
+          </nav>
+        </div>
+      </header>
+      <main>
+        <section id="home" class="hero">
+          <div class="container hero-grid">
+            <div>
+              <div class="hero-kicker">Portfolio of</div>
+              <h1 class="hero-title">John Wilfred <span>Jornadal</span></h1>
+              <p class="hero-subtitle">
+                BSIT Student | Aspiring Web Developer 
+              </p>
+              <div class="hero-meta">
+                <div class="hero-tag">Based in</div>
+                <div class="hero-tag">Open to opportunities</div>
+              </div>
+              <div class="hero-actions">
+                <a href="#projects" class="btn btn-primary">View projects</a>
+                <a href="#contact" class="btn btn-ghost">Contact me</a>
+              </div>
+            </div>
+            <div class="hero-photo-wrap">
+              <div class="hero-photo-inner">
+                <div class="hero-frame">
+                  <img src="img/ProfilePic.jpg" alt="Portrait of John Wilfred Jornadal" />
+                </div>
+                <div class="hero-photo-tag">Portfolio<span> · 2026</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="about">
+          <div class="container">
+            <div class="section-header">
+              <div class="section-title-wrap">
+                <div class="section-kicker">About</div>
+                <h2 class="section-title">
+                  A focused, minimal approach to building things
+                </h2>
+              </div>
+              <p class="section-subtitle">
+                I prioritize clarity above noise, designing straightforward interfaces that offer a calm, consistent, and dependable experience.
+              </p>
+            </div>
+            <div class="about-grid">
+              <div class="about-text">
+                <p>
+                  I take a focused, minimalist approach to building digital experiences. My work is guided by clear principles: design with intention, remove unnecessary elements, and rely on subtle details to create impact.
+                </p>
+                <p>
+                  I enjoy end-to-end work, from shaping structure and typography to fine-tuning interactions that feel calm, cohesive, and considered.
+                </p>
+                <p>
+                  Beyond projects, I continue learning new tools and approaches to simplify creation and long-term maintenance.
+                </p>
+              </div>
+              <div>
+                <div class="about-meta">
+                  <div class="about-meta-block">
+                    <div class="about-meta-label">Focus</div>
+                    <div class="about-meta-value">
+                      Designing and building simple digital experiences
+                    </div>
+                  </div>
+                  <div class="about-meta-block">
+                    <div class="about-meta-label">Currently</div>
+                    <div class="about-meta-value">
+                      Exploring web, UI, and clean visual systems
+                    </div>
+                  </div>
+                  <div class="about-meta-block">
+                    <div class="about-meta-label">Working with</div>
+                    <div class="pill-row">
+                      <div class="pill pill-highlight">HTML</div>
+                      <div class="pill pill-highlight">CSS</div>
+                      <div class="pill pill-soft">JavaScript</div>
+                    </div>
+                  </div>
+                  <div class="about-meta-block">
+                    <div class="about-meta-label">Traits</div>
+                    <div class="pill-row">
+                      <div class="pill pill-soft">Minimal</div>
+                      <div class="pill pill-soft">Detail oriented</div>
+                      <div class="pill pill-soft">Patient</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="projects">
+          <div class="container">
+            <div class="section-header">
+              <div class="section-title-wrap">
+                <div class="section-kicker">Projects</div>
+                <h2 class="section-title">Selected work in a simple grid</h2>
+              </div>
+              <p class="section-subtitle">
+                A small, curated set of projects. Replace the placeholders with
+                your real work when you are ready.
+              </p>
+            </div>
+            <div class="projects-grid">
+              <article class="project-card">
+                <div class="card-media">
+                  <img src="img/Proj1.png" alt="Project One preview" />
+                </div>
+                <div class="project-label-row">
+                  <h3 class="project-name">HYDROBILL</h3>
+                  <div class="project-meta">CAPSTONE Project · 2025 ~ 2026</div>
+                </div>
+                <div class="project-tags">
+                  <div class="pill">Dashboard</div>
+                  <div class="pill pill-soft">Minimal</div>
+                </div>
+                <div class="project-link">View soon</div>
+              </article>
+              <article class="project-card">
+                <div class="card-media">
+                  <img src="img/Proj2.jpg" alt="Project Two preview" />
+                </div>
+                <div class="project-label-row">
+                  <h3 class="project-name">Beastling</h3>
+                  <div class="project-meta">Ecommerce · 2025</div>
+                </div>
+                <div class="project-tags">
+                  <div class="pill">Dashboard</div>
+                  <div class="pill pill-soft">Prototype</div>
+                </div>
+                <div class="project-link">View soon</div>
+              </article>
+            </div>
+          </div>
+        </section>
+        <section id="certificate">
+          <div class="container">
+            <div class="section-header">
+              <div class="section-title-wrap">
+                <div class="section-kicker">Certificate</div>
+                <h2 class="section-title">Certifications and milestones</h2>
+              </div>
+              <p class="section-subtitle">
+                Keep this list short and focused. Replace these placeholders
+                with your actual certificates.
+              </p>
+            </div>
+            <div class="cert-grid">
+              <article class="cert-card">
+                <div class="card-media">
+                  <img
+                    src="img/Cert1.jpg"
+                    alt="Certificate preview one"
+                  />
+                </div>
+                <h3 class="cert-name">Operating Systems Basics Course</h3>
+                <div class="cert-meta">Cisco Networking Academy· 2025</div>
+              </article>
+              <article class="cert-card">
+                <div class="card-media">
+                  <img
+                    src="img/Cert2.png"
+                    alt="Certificate preview two"
+                  />
+                </div>
+                <h3 class="cert-name">Linux Essentials Course</h3>
+                <div class="cert-meta">Cisco Networking Academy· 2025</div>
+              </article>
+            </div>
+          </div>
+        </section>
+        <section id="contact">
+          <div class="container">
+            <div class="section-header">
+              <div class="section-title-wrap">
+                <div class="section-kicker">Contact</div>
+                <h2 class="section-title">
+                  Let us build something simple and clear
+                </h2>
+              </div>
+              <p class="section-subtitle">
+                Use this section to share the best way to reach you and your
+                preferred platforms.
+              </p>
+            </div>
+            <div class="contact-grid">
+              <div class="contact-text">
+                <p>
+                  If you have a project, idea, or opportunity that fits a
+                  minimal and focused style, feel free to reach out.
+                </p>
+                <p>
+                  Update the contact details on this page with your email,
+                  social profiles, or any other channel you prefer to use.
+                </p>
+                <div class="contact-meta">
+                  <div class="contact-chip">
+                    Email
+                    <span>jornadaljohnwilfred@email.com</span>
+                  </div>
+                  <div class="contact-chip">
+                    GitHub
+                    <span>github.com/jornadaljohnwilfred</span>
+                  </div>
+                  <div class="contact-chip">
+                    Location
+                    <span>Santa Cruz, Laguna, Philippines. 4009</span>
+                  </div>
+                  <div class="contact-chip">
+                    Availability
+                    <span>Open to discuss</span>
+                  </div>
+                </div>
+              </div>
+              <form class="contact-form">
+                <div class="field">
+                  <label class="field-label" for="name">Name</label>
+                  <input
+                    class="field-input"
+                    id="name"
+                    name="name"
+                    type="text"
+                    placeholder="Your name"
+                  />
+                </div>
+                <div class="field">
+                  <label class="field-label" for="email">Email</label>
+                  <input
+                    class="field-input"
+                    id="email"
+                    name="email"
+                    type="email"
+                    placeholder="you@email.com"
+                  />
+                </div>
+                <div class="field">
+                  <label class="field-label" for="message">Message</label>
+                  <textarea
+                    class="field-textarea"
+                    id="message"
+                    name="message"
+                    placeholder="Tell me a little about what you have in mind."
+                  ></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                  Send message
+                </button>
+                <p class="contact-note">
+                  This form is visual only for now. Connect it later with your
+                  preferred service or simple email workflow.
+                </p>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer class="footer">
+        <div class="container footer-inner">
+          <div>© <span id="year"></span> John Wilfred Jornadal</div>
+          <div class="footer-links">
+            <a href="#home">Top</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
